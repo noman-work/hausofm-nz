@@ -62,7 +62,7 @@ if (contact) contact.addEventListener('submit', async e => {
 
 // Fade each block in once as it scrolls into view. Skipped for people who ask for less motion; blocks already on screen are left alone.
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '99999px 0px -8% 0px' });
   document.querySelectorAll('main section:not(.hero,.phero,.ghero,.quiz) > *, .eps > li, .shop > li > *').forEach(el => {
     if (el.getBoundingClientRect().top < innerHeight) return;
     if (el.matches('li')) el.style.transitionDelay = [...el.parentNode.children].indexOf(el) % 3 * 90 + 'ms';
