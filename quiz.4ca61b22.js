@@ -86,10 +86,10 @@ const RESULTS = {
 
 
 const BUY = {
-  policy: ['Buy it now, NZ$39.99', 'https://buy.stripe.com/aFa8wP75Oaud87YcCwcEw01'],
-  pricing: ['Buy it now, NZ$39.99', 'https://buy.stripe.com/bJebJ175O9q94VM1XScEw03'],
-  retail: ['Buy it now, NZ$39.99', 'https://buy.stripe.com/4gM8wP3TCbyh3RI8mgcEw02'],
-  bundle: ['Buy it now, NZ$99', 'https://buy.stripe.com/5kQaEX4XG31L2NEgSMcEw04'],
+  policy: ['NZ$39.99', 'https://buy.stripe.com/aFa8wP75Oaud87YcCwcEw01'],
+  pricing: ['NZ$39.99', 'https://buy.stripe.com/bJebJ175O9q94VM1XScEw03'],
+  retail: ['NZ$39.99', 'https://buy.stripe.com/4gM8wP3TCbyh3RI8mgcEw02'],
+  bundle: ['NZ$99', 'https://buy.stripe.com/5kQaEX4XG31L2NEgSMcEw04'],
 };
 const box = document.getElementById('quiz'), KEY = 'hw-health-check';
 let answers = [], at = 0;
@@ -151,7 +151,7 @@ function result(sc, key, saved) {
   show(`<div class="res">${saved ? '' : '<p class="warn">Your result is below, but your email didn’t save. Take a screenshot if you want to keep it.</p>'}<h2>${r.level}</h2>
 <div class="scores">${SECTIONS.map(s => `<div class="${sc[s.key] <= 12 ? 'low' : ''}"><span>${s.title}</span><span>${sc[s.key]} / 20</span><i><b style="width:${sc[s.key] * 5}%"></b></i><small>${level(sc[s.key])}</small></div>`).join('')}</div>
 <p>${r.meaning}</p><p>${r.next}</p>
-<div class="actions"><a class="btn" href="${r.link}">${r.cta.replace('View', 'See the')}</a>${buy ? `<a class="link" href="${buy[1]}">${buy[0]}</a>` : ''}</div></div>
+<div class="actions">${buy ? `<a class="btn" href="${buy[1]}">${r.cta.replace('View', 'Buy the')}, ${buy[0]}</a><a class="link" href="${r.link}">See what’s in it</a>` : `<a class="btn" href="${r.link}">${r.cta.replace('View', 'See the')}</a>`}</div></div>
 <button type="button" class="back">Start again</button>`, true);
   box.querySelector('.back').addEventListener('click', () => { answers = []; at = 0; save(); question(true); });
 }

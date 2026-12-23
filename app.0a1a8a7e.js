@@ -32,6 +32,7 @@ wire('floor', () => {
 });
 wire('margin', () => {
   const buy = val('r-buy'), sell = val('r-sell'), each = sell - buy;
+  set('margin-worth', each > 0 ? `At ${cash(each)} profit each, ${Math.ceil(39.99 / each)} ${each >= 39.99 ? 'sale covers' : 'sales cover'} the cost.` : 'Change the numbers to see how many sales cover the cost.');
   if (!sell) { set('margin-out', '$0.00 each'); set('margin-sub', 'Add a selling price to see your number.'); return; }
   set('margin-out', cash(each) + ' each');
   set('margin-sub', each <= 0 ? 'You’re not making anything on this one.' : `That’s a ${Math.round(each / sell * 100)}% margin, or ${cash(each * val('r-week') * 52)} over a year.`);
