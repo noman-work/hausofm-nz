@@ -102,7 +102,7 @@ const show = (html, focus) => {
   if (!focus) return;
   const h = box.querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true });
   const top = box.getBoundingClientRect().top;
-  if (top < 0 || top > innerHeight * .5) box.scrollIntoView({ block: 'start' });
+  if (top < 80 || top > innerHeight * .5) box.scrollIntoView({ block: 'start' });
 };
 
 function question(focus) {

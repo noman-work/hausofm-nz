@@ -69,3 +69,8 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     el.classList.add('fade'); io.observe(el);
   });
 }
+
+// Sticky header: draw a line under it once the page has moved.
+const head = document.querySelector('.head');
+const stick = () => head.classList.toggle('stuck', scrollY > 8);
+addEventListener('scroll', stick, { passive: true }); stick();
